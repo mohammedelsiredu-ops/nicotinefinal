@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NICOTINE Clinic | نظام إدارة العيادات</title>
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=Cairo:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+    
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Stylesheet -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Loading Screen -->
+    <div id="loading-screen" class="loading-screen">
+        <div class="loading-content">
+            <div class="pulse-loader">
+                <div class="pulse-ring"></div>
+                <div class="pulse-ring"></div>
+                <div class="pulse-ring"></div>
+                <i class="fas fa-heartbeat"></i>
+            </div>
+            <h2>NICOTINE CLINIC</h2>
+            <p>جاري التحميل...</p>
+        </div>
+    </div>
+
+    <!-- Login Screen -->
+    <div id="login-screen" class="login-screen">
+        <div class="login-container">
+            <div class="login-visual">
+                <div class="medical-cross"></div>
+                <div class="floating-particles">
+                    <div class="particle"></div>
+                    <div class="particle"></div>
+                    <div class="particle"></div>
+                    <div class="particle"></div>
+                    <div class="particle"></div>
+                </div>
+            </div>
+            
+            <div class="login-form-wrapper">
+                <div class="clinic-logo">
+                    <i class="fas fa-hospital-symbol"></i>
+                    <h1>NICOTINE CLINIC</h1>
+                    <p class="clinic-tagline">نظام إدارة العيادات المتكامل</p>
+                </div>
+                
+                <form id="login-form" class="login-form">
+                    <div class="form-group">
+                        <label for="username">
+                            <i class="fas fa-user"></i>
+                            اسم المستخدم
+                        </label>
+                        <input 
+                            type="text" 
+                            id="username" 
+                            name="username" 
+                            placeholder="أدخل اسم المستخدم"
+                            required
+                            autocomplete="username"
+                        >
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="password">
+                            <i class="fas fa-lock"></i>
+                            كلمة المرور
+                        </label>
+                        <div class="password-input">
+                            <input 
+                                type="password" 
+                                id="password" 
+                                name="password" 
+                                placeholder="أدخل كلمة المرور"
+                                required
+                                autocomplete="current-password"
+                            >
+                            <button type="button" class="toggle-password" onclick="togglePassword()">
+                                <i class="fas fa-eye"></i>
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="login-options">
+                        <label class="remember-me">
+                            <input type="checkbox" id="remember-me">
+                            <span>تذكرني</span>
+                        </label>
+                    </div>
+                    
+                    <button type="submit" class="btn-login">
+                        <span>تسجيل الدخول</span>
+                        <i class="fas fa-arrow-left"></i>
+                    </button>
+                    
+                    <div class="login-help">
+                        <p>المستخدمون الافتراضيون:</p>
+                        <div class="default-users">
+                            <span class="user-badge" onclick="quickLogin('admin', 'admin123')">
+                                <i class="fas fa-user-shield"></i> Admin
+                            </span>
+                            <span class="user-badge" onclick="quickLogin('doctor', '123')">
+                                <i class="fas fa-user-md"></i> Doctor
+                            </span>
+                            <span class="user-badge" onclick="quickLogin('lab', '123')">
+                                <i class="fas fa-flask"></i> Lab
+                            </span>
+                            <span class="user-badge" onclick="quickLogin('pharmacy', '123')">
+                                <i class="fas fa-pills"></i> Pharmacy
+                            </span>
+                        </div>
+                    </div>
+                </form>
+                
+                <div class="login-footer">
+                    <p>Made with <i class="fas fa-heart"></i> in Sudan</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Application -->
+    <div id="main-app" class="main-app" style="display: none;">
+        <!-- Top Navigation -->
+        <nav class="top-nav">
+            <div class="nav-left">
+                <button class="menu-toggle" onclick="toggleSidebar()">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <div class="clinic-brand">
+                    <i class="fas fa-hospital-symbol"></i>
+                    <span>NICOTINE CLINIC</span>
+                </div>
+            </div>
+            
+            <div class="nav-center">
+                <div class="search-bar">
+                    <i class="fas fa-search"></i>
+                    <input type="text" id="global-search" placeholder="بحث عن مريض، طبيب، دواء...">
+                </div>
+            </div>
+            
+            <div class="nav-right">
+                <div class="nav-actions">
+                    <button class="nav-btn" onclick="showNotifications()">
+                        <i class="fas fa-bell"></i>
+                        <span class="notification-badge" id="notification-count">0</span>
+                    </button>
+                    
+                    <button class="nav-btn" onclick="toggleTheme()">
+                        <i class="fas fa-moon"></i>
+                    </button>
+                    
+                    <div class="user-menu">
+                        <button class="user-avatar" onclick="toggleUserMenu()">
+                            <i class="fas fa-user-circle"></i>
+                            <span id="user-display-name">User</span>
+                            <i class="fas fa-chevron-down"></i>
+                        </button>
+                        <div class="user-dropdown" id="user-dropdown">
+                            <div class="user-info">
+                                <i class="fas fa-user-circle"></i>
+                                <div>
+                                    <strong id="dropdown-user-name">User</strong>
+                                    <span id="dropdown-user-role">Role</span>
+                                </div>
+                            </div>
+                            <div class="dropdown-divider"></div>
+                            <a href="#" onclick="showChangePassword()">
+                                <i class="fas fa-key"></i>
+                                تغيير كلمة المرور
+                            </a>
+                            <a href="#" onclick="logout()">
+                                <i class="fas fa-sign-out-alt"></i>
+                                تسجيل الخروج
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-content">
+                <div class="sidebar-section">
+                    <h3>القائمة الرئيسية</h3>
+                    <ul class="sidebar-menu" id="main-menu">
+                        <!-- Menu items will be dynamically generated based on role -->
+                    </ul>
+                </div>
+                
+                <div class="sidebar-section">
+                    <h3>إحصائيات سريعة</h3>
+                    <div class="quick-stats">
+                        <div class="stat-card">
+                            <i class="fas fa-users"></i>
+                            <div>
+                                <span class="stat-value" id="stat-patients">0</span>
+                                <span class="stat-label">المرضى</span>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <i class="fas fa-flask"></i>
+                            <div>
+                                <span class="stat-value" id="stat-tests">0</span>
+                                <span class="stat-label">فحوصات معلقة</span>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <i class="fas fa-prescription"></i>
+                            <div>
+                                <span class="stat-value" id="stat-prescriptions">0</span>
+                                <span class="stat-label">وصفات نشطة</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content" id="main-content">
+            <!-- Content will be dynamically loaded here -->
+        </main>
+    </div>
+
+    <!-- Notification Panel -->
+    <div class="notification-panel" id="notification-panel">
+        <div class="notification-header">
+            <h3>الإشعارات</h3>
+            <button onclick="closeNotifications()">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <div class="notification-list" id="notification-list">
+            <div class="empty-state">
+                <i class="fas fa-bell-slash"></i>
+                <p>لا توجد إشعارات جديدة</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notifications -->
+    <div class="toast-container" id="toast-container"></div>
+
+    <!-- Modals Container -->
+    <div id="modal-container"></div>
+
+    <!-- Socket.io -->
+    <script src="/socket.io/socket.io.js"></script>
+    
+    <!-- Main Application Script -->
+    <script src="app.js"></script>
+</body>
+</html>
